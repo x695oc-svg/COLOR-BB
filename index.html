@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0d12">
+<title>ColorGrade — Цветокоррекция по пресетам</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h1>ColorGrade</h1>
+  <span class="subtitle">Цветокоррекция по пресетам</span>
+</header>
+
+<main class="app">
+
+  <section class="upload-block" id="uploadBlock">
+    <input type="file" id="fileInput" accept="image/*" hidden>
+    <button class="btn btn-primary" id="uploadBtn">Загрузить фото</button>
+    <p class="hint">JPG, PNG. Обработка происходит локально в браузере.</p>
+  </section>
+
+  <section class="preview-block hidden" id="previewBlock">
+    <div class="preview-tabs">
+      <button class="tab-btn active" data-mode="after">После</button>
+      <button class="tab-btn" data-mode="before">До</button>
+      <button class="tab-btn" data-mode="split">До/После</button>
+    </div>
+    <div class="canvas-wrap">
+      <canvas id="canvasBefore"></canvas>
+      <canvas id="canvasAfter"></canvas>
+      <div class="split-line" id="splitLine"></div>
+    </div>
+  </section>
+
+  <section class="presets-block hidden" id="presetsBlock">
+    <div class="section-head">
+      <h2>Пресеты</h2>
+      <button class="btn btn-secondary" id="newPresetBtn">+ Создать пресет</button>
+    </div>
+    <div class="presets-grid" id="presetsGrid"></div>
+  </section>
+
+  <section class="controls-block hidden" id="controlsBlock">
+    <label class="slider-label">
+      Интенсивность эффекта
+      <span id="intensityValue">100%</span>
+    </label>
+    <input type="range" id="intensitySlider" min="0" max="100" value="100">
+
+    <div class="action-row">
+      <button class="btn btn-secondary" id="resetBtn">Сброс</button>
+      <button class="btn btn-primary" id="downloadBtn">Скачать результат (JPG)</button>
+    </div>
+  </section>
+
+</main>
+
+<!-- Модалка создания пресета -->
+<div class="modal hidden" id="presetModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>Новый пресет</h3>
+      <button class="icon-btn" id="closeModalBtn">×</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot">
+      <input type="text" id="presetNameInput" placeholder="Название пресета">
+      <button class="btn btn-primary" id="savePresetBtn">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<canvas id="hiddenCanvas" hidden></canvas>
+
+<script src="presets.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
